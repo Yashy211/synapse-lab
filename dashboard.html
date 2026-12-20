@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My progress · Synapse Lab</title>
+<meta name="description" content="Your Synapse Lab progress dashboard: level, XP, module completion and badges.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9 L16 16 L25 9 M16 16 L16 25" stroke="#1A2747" stroke-width="2.5" fill="none"/><circle cx="7" cy="9" r="4" fill="#2A4BD7"/><circle cx="25" cy="9" r="4" fill="#2A4BD7"/><circle cx="16" cy="25" r="4" fill="#2A4BD7"/><circle cx="16" cy="16" r="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/></svg>Synapse Lab</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fundamentals.html">How AI works</a></li>
+      <li><a href="tools.html">AI tools</a></li>
+      <li><a href="ethics.html">Responsible AI</a></li>
+      <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+      <li><a href="references.html">Sources</a></li>
+    </ul>
+    <a class="xp-chip" href="dashboard.html"><span class="lvl">1</span><span class="xp-num">0 XP</span><span class="mini-bar"><span></span></span></a>
+  </nav>
+</header>
+
+<main id="main" class="wrap" style="padding-top:2.5rem">
+  <section class="dash-top" aria-labelledby="dash-h">
+    <div class="level-ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#D9E3F0" stroke-width="12"/>
+        <circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="#F5E04F" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition: stroke-dashoffset .8s ease"/>
+        <circle cx="60" cy="60" r="56.5" fill="none" stroke="#1A2747" stroke-width="1.5"/>
+        <circle cx="60" cy="60" r="43.5" fill="none" stroke="#1A2747" stroke-width="1.5"/>
+      </svg>
+      <div class="center"><small>Level</small><b id="lvl-num">1</b></div>
+    </div>
+    <div>
+      <h1 id="dash-h">Level <span id="lvl-num2">1</span>: <span id="lvl-title">Curious</span></h1>
+      <p class="sub" id="lvl-sub">100 XP to the next level.</p>
+      <div class="stat-row">
+        <div><b id="s-xp">0</b>XP of <span id="s-max">375</span></div>
+        <div><b id="s-lessons">0/9</b>Lessons</div>
+        <div><b id="s-quizzes">0/3</b>Quizzes passed</div>
+        <div><b id="s-badges">0/9</b>Badges</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="dash-grid">
+    <section class="panel" aria-labelledby="mods-h">
+      <h2 id="mods-h">Modules</h2>
+      <ul class="mod-progress" id="mod-list"></ul>
+      <div class="next-up" id="next-up"></div>
+    </section>
+    <section class="panel" aria-labelledby="badges-h">
+      <h2 id="badges-h">Badges</h2>
+      <div class="badges" id="badges"></div>
+    </section>
+  </div>
+
+  <div class="dash-grid lower">
+    <section class="panel" aria-labelledby="log-h">
+      <h2 id="log-h">Recent activity</h2>
+      <ul class="activity-log" id="log"></ul>
+    </section>
+    <section class="panel" aria-labelledby="reset-h">
+      <h2 id="reset-h">Start over</h2>
+      <p>Your progress is stored only in this browser. Clearing it removes all XP, badges and quiz scores, and can't be undone.</p>
+      <button class="btn secondary" type="button" id="reset-btn">Clear my progress</button>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <p>Synapse Lab, an AI learning portal for grades 9–12. Built for the TSA Webmaster event, <span data-year></span>.</p>
+    <ul>
+      <li><a href="dashboard.html">My progress</a></li>
+      <li><a href="references.html">Sources and credits</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="js/progress.js?v=6"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = id => document.getElementById(id);
+
+  function paint() {
+    const s = SL.state;
+    const xp = SL.totalXP();
+    const lv = SL.levelInfo(xp);
+
+    $("lvl-num").textContent = lv.level;
+    $("lvl-num2").textContent = lv.level;
+    $("lvl-title").textContent = lv.title;
+    $("lvl-sub").textContent = lv.isMax
+      ? "Top level reached. Retake quizzes for perfect scores to collect every badge."
+      : `${lv.needed - lv.into} XP to level ${lv.level + 1}.`;
+    $("ring").style.strokeDashoffset = 314.16 * (1 - lv.into / lv.needed);
+
+    const totalLessons = SL.MODULES.reduce((n, m) => n + m.lessons.length, 0);
+    const statuses = SL.MODULES.map(m => SL.moduleStatus(m));
+    $("s-xp").textContent = xp;
+    $("s-max").textContent = SL.maxXP();
+    $("s-lessons").textContent = `${Object.keys(s.lessons).length}/${totalLessons}`;
+    $("s-quizzes").textContent = `${statuses.filter(x => x.quizPassed).length}/${SL.MODULES.length}`;
+    $("s-badges").textContent = `${Object.keys(s.badges).length}/${SL.BADGES.length}`;
+
+    // Modules
+    const list = $("mod-list");
+    list.innerHTML = "";
+    let nextStep = null;
+    SL.MODULES.forEach((m, i) => {
+      const st = statuses[i];
+      const li = document.createElement("li");
+      li.innerHTML = `<div class="top"><a></a><span></span></div><div class="progress-line" aria-hidden="true"><span></span></div><p class="detail"></p>`;
+      li.querySelector("a").textContent = `${i + 1}. ${m.title}`;
+      li.querySelector("a").href = m.href;
+      li.querySelector(".top span").textContent = st.complete ? "Complete" : `${st.pct}%`;
+      li.querySelector(".progress-line span").style.width = st.pct + "%";
+      li.querySelector(".detail").textContent =
+        `${st.lessonsDone}/${st.lessonsTotal} lessons, activity ${st.activityDone ? "done" : "not done"}, ` +
+        (st.quizScore === undefined ? "quiz not taken" : `best quiz ${st.quizScore}/5${st.quizPassed ? "" : " (4 needed to pass)"}`);
+      list.appendChild(li);
+
+      if (!nextStep) {
+        const lesson = m.lessons.find(l => !s.lessons[l.id]);
+        if (lesson) nextStep = { text: `Lesson: ${lesson.title}`, href: `${m.href}#${lesson.id}` };
+        else if (!st.activityDone) nextStep = { text: `Activity: ${m.activity.title}`, href: m.href };
+        else if (!st.quizPassed) nextStep = { text: `Quiz: ${m.title}`, href: `${m.href}#quiz` };
+      }
+    });
+
+    const nu = $("next-up");
+    nu.innerHTML = "<p></p><a class='btn'></a>";
+    if (nextStep) {
+      nu.querySelector("p").textContent = `Next up: ${nextStep.text}`;
+      nu.querySelector("a").textContent = "Go to it";
+      nu.querySelector("a").href = nextStep.href;
+    } else {
+      nu.querySelector("p").textContent = "Every module is complete. Try for a perfect score on each quiz.";
+      nu.querySelector("a").textContent = "Retake a quiz";
+      nu.querySelector("a").href = "fundamentals.html#quiz";
+    }
+
+    // Badges
+    const grid = $("badges");
+    grid.innerHTML = "";
+    SL.BADGES.forEach(b => {
+      const got = !!s.badges[b.id];
+      const d = document.createElement("div");
+      d.className = "badge" + (got ? "" : " locked");
+      d.innerHTML = SL.badgeSVG(b) + "<b></b><small></small>";
+      d.querySelector("b").textContent = b.name;
+      d.querySelector("small").textContent = got
+        ? `Earned ${new Date(s.badges[b.id]).toLocaleDateString()}`
+        : b.desc;
+      d.setAttribute("aria-label", `${b.name}: ${got ? "earned" : "locked. " + b.desc}`);
+      grid.appendChild(d);
+    });
+
+    // Log
+    const log = $("log");
+    log.innerHTML = "";
+    if (!s.log.length) {
+      log.innerHTML = `<li class="empty">Nothing yet. Finish your first lesson in <a href="fundamentals.html">How AI works</a> to earn 20 XP.</li>`;
+    } else {
+      s.log.slice(0, 8).forEach(e => {
+        const li = document.createElement("li");
+        li.innerHTML = "<span></span><span></span>";
+        li.children[0].textContent = e.label;
+        li.children[1].textContent = `+${e.xp} XP`;
+        log.appendChild(li);
+      });
+    }
+  }
+
+  $("reset-btn").addEventListener("click", () => {
+    if (confirm("Clear all your XP, badges and quiz scores? This can't be undone.")) {
+      SL.reset();
+      SL.toast("Cleared", "Your progress was reset");
+    }
+  });
+
+  paint();
+  document.addEventListener("sl:update", paint);
+});
+</script>
+</body>
+</html>

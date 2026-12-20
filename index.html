@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse Lab · Learn how AI works and how to use it well</title>
+<meta name="description" content="Synapse Lab is a free, interactive AI learning portal for high school students. Learn how AI works, how to use AI tools well, and how to use them ethically, and earn XP and badges as you go.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9 L16 16 L25 9 M16 16 L16 25" stroke="#1A2747" stroke-width="2.5" fill="none"/><circle cx="7" cy="9" r="4" fill="#2A4BD7"/><circle cx="25" cy="9" r="4" fill="#2A4BD7"/><circle cx="16" cy="25" r="4" fill="#2A4BD7"/><circle cx="16" cy="16" r="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/></svg>Synapse Lab</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="fundamentals.html">How AI works</a></li>
+      <li><a href="tools.html">AI tools</a></li>
+      <li><a href="ethics.html">Responsible AI</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="references.html">Sources</a></li>
+    </ul>
+    <a class="xp-chip" href="dashboard.html"><span class="lvl">1</span><span class="xp-num">0 XP</span><span class="mini-bar"><span></span></span></a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Every chatbot answer is a string of guesses.</h1>
+        <p class="lede">Synapse Lab shows you how those guesses are made, how to get better ones, and when not to trust them. Three short modules, hands-on activities, and XP for every step.</p>
+        <div class="hero-actions">
+          <a class="btn" href="fundamentals.html" id="start-btn">Start module 1</a>
+          <a class="btn secondary" href="dashboard.html">View my progress</a>
+        </div>
+      </div>
+      <div class="predictor" id="predictor" aria-label="Demonstration: an AI choosing the next word">
+        <p class="sentence" aria-live="polite"></p>
+        <ul class="prob-list"></ul>
+        <div class="foot">
+          <p>Illustrative probabilities. In module 1 you train a real, tiny model.</p>
+          <button class="link-btn" type="button" id="hero-toggle" aria-pressed="false">Pause</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="path-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="path-h">Your learning path</h2>
+        <p>Work through the modules in order, or jump to the one you need. Each has three lessons, one activity and a five-question quiz.</p>
+      </div>
+      <ol class="path">
+        <li>
+          <a href="fundamentals.html" data-path="fundamentals">
+            <span class="step-no">1</span>
+            <h3>How AI works</h3>
+            <p>What AI is, how machines learn from data, and how chatbots predict words. Train your own tiny language model.</p>
+            <span class="meta"><span class="pct">Not started</span><span>About 20 min</span></span>
+            <span class="progress-line" aria-hidden="true"><span></span></span>
+          </a>
+        </li>
+        <li>
+          <a href="tools.html" data-path="tools">
+            <span class="step-no">2</span>
+            <h3>Using AI tools well</h3>
+            <p>Choose the right tool, write prompts that get useful answers, and study with AI without letting it think for you.</p>
+            <span class="meta"><span class="pct">Not started</span><span>About 20 min</span></span>
+            <span class="progress-line" aria-hidden="true"><span></span></span>
+          </a>
+        </li>
+        <li>
+          <a href="ethics.html" data-path="ethics">
+            <span class="step-no">3</span>
+            <h3>Using AI responsibly</h3>
+            <p>Stay honest in schoolwork, spot bias, and protect your privacy. Decide six real-world scenarios.</p>
+            <span class="meta"><span class="pct">Not started</span><span>About 20 min</span></span>
+            <span class="progress-line" aria-hidden="true"><span></span></span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-h" style="padding-top:0.5rem">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-h">How progress works</h2>
+      </div>
+      <div class="how">
+        <div>
+          <h3><svg class="ico" viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="12" width="30" height="12" rx="6" fill="#FFFFFF" stroke="#1A2747" stroke-width="2.5"/><rect x="3" y="12" width="19" height="12" rx="6" fill="#F5E04F" stroke="#1A2747" stroke-width="2.5"/></svg>Earn XP</h3>
+          <p>20 XP per lesson, 15 per activity and 10 per correct quiz answer. Every 100 XP takes you up a level, from Curious to AI-literate.</p>
+        </div>
+        <div>
+          <h3><svg class="ico" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3 L31 8 V18 C31 27 25 31 18 34 C11 31 5 27 5 18 V8 Z" fill="#23804F" stroke="#1A2747" stroke-width="2"/><path d="M12 18 l4 4 l8 -9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlock badges</h3>
+          <p>Nine badges for finishing modules, completing activities and getting a perfect quiz score. Pass a quiz with 4 of 5 to complete its module.</p>
+        </div>
+        <div>
+          <h3><svg class="ico" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#D9E3F0" stroke-width="5"/><path d="M18 4 A14 14 0 0 1 31 22" fill="none" stroke="#2A4BD7" stroke-width="5" stroke-linecap="round"/></svg>Track it privately</h3>
+          <p>Your progress is saved only in this browser. There's no account to make and nothing about you is collected.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0.5rem">
+    <div class="wrap">
+      <div class="callout">
+        <div>
+          <h2 id="cta-h">Pick up where you left off</h2>
+          <p id="cta-p">You haven't started yet. Module 1 takes about 20 minutes.</p>
+        </div>
+        <a class="btn" href="fundamentals.html" id="cta-btn">Start module 1</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <p>Synapse Lab, an AI learning portal for grades 9–12. Built for the TSA Webmaster event, <span data-year></span>.</p>
+    <ul>
+      <li><a href="dashboard.html">My progress</a></li>
+      <li><a href="references.html">Sources and credits</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="js/progress.js?v=6"></script>
+<script src="js/hero.js?v=6"></script>
+<script>
+/* Show each module's progress on the learning path, and point the call to action at the next unfinished step */
+document.addEventListener("DOMContentLoaded", () => {
+  function paint() {
+    let next = null;
+    SL.MODULES.forEach(m => {
+      const st = SL.moduleStatus(m);
+      const card = document.querySelector(`[data-path="${m.id}"]`);
+      card.querySelector(".progress-line span").style.width = st.pct + "%";
+      card.querySelector(".pct").textContent = st.complete ? "Complete" : st.pct === 0 ? "Not started" : `${st.pct}% done`;
+      if (!next && !st.complete) next = m;
+    });
+    const xp = SL.totalXP();
+    const h = document.getElementById("cta-h"), p = document.getElementById("cta-p"), b = document.getElementById("cta-btn");
+    if (!next) {
+      h.textContent = "You've finished every module";
+      p.textContent = `${xp} XP earned. See your badges on the dashboard.`;
+      b.textContent = "Open dashboard"; b.href = "dashboard.html";
+    } else if (xp > 0) {
+      p.textContent = `${xp} XP so far. Next up: ${next.title}.`;
+      b.textContent = `Continue ${next.title}`; b.href = next.href;
+      const s = document.getElementById("start-btn");
+      s.textContent = "Continue learning"; s.href = next.href;
+    }
+  }
+  paint();
+  document.addEventListener("sl:update", paint);
+});
+</script>
+</body>
+</html>
